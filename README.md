@@ -38,6 +38,7 @@ Official AMD ROCm docs often list consumer RDNA 2 cards (`gfx1031`) as "unsuppor
 | **14B Dense (`Q4_K_M`)** | `Qwen2.5-14B-Instruct` | 100% in VRAM (`~10.8 GB` w/ 8K ctx) | **`34.7 tok/s`** *(61 t/s w/ 0.5B draft)* | Smarter reasoning that still fits whole in 12 GB |
 | **26.5B Looped MoE** | `Inkling-2-Mini` (`11.11` / `10.59 GiB`) | `-ot` hybrid or 100% VRAM @ `32K` | **`17.2–19.4 tok/s`** | Deep 48-layer thinking + 32K agent context |
 | **27B Dense (`IQ2_M`)** | `Qwen3.8-27B-IQ2_M` | 100% in VRAM (`11.6 GB`) | **`22.6 tok/s`** | Heavy 27B brain crammed into 12 GB |
+| **35B MoE (`Swift Q4_K_M` / `Q8_0`)** | `Swift-Qwen4-35B-A3B` | PolyStrata HIP + KVMem (`10.7 GiB` VRAM / `38–63 GiB` RAM) | **`57.3–72.1 tok/s`** *(up to 128K)* | Frontier-style reasoning + 128K recall |
 | **360 GB MoE (`qwen4_exp`)** | `Qwen3.8-Flash-Next` (`69.74 GB` store) | Custom DX12 + AVX2 split (`6700XT.cpp`) | **`1.43 tok/s`** *(48L First Light)* | Experimental frontier-scale MoE on desktop DDR4 |
 
 *(Deep dive: [`models/what-fits-12gb.md`](models/what-fits-12gb.md).)*
@@ -49,7 +50,8 @@ Official AMD ROCm docs often list consumer RDNA 2 cards (`gfx1031`) as "unsuppor
 - **GPU:** PowerColor Fighter AMD Radeon RX 6700 XT (`12 GB` GDDR6, `192-bit` bus / `384 GB/s` wire limit, `40` CUs / `2,560` shaders, `gfx1031` / Navi 22, ReBAR on)
 - **On-Die Cache:** `96 MB` AMD Infinity Cache (measured **`1,425.8 GB/s`** inside `48–64 MiB`, dropping to **`377.9 GB/s`** once data spills to GDDR6)
 - **CPU:** AMD Ryzen 5 5600 (`6C / 12T`, up to `4.4 GHz`)
-- **System RAM:** `64 GB` DDR4-3200 (2×32 GB dual-channel)
+- **System RAM:** `96 GB` DDR4-3200 (`2×16 GB` + `2×32 GB` dual-channel, upgraded Dec 2026 from `64 GB` baseline)
+- **Display Offload (Optional, Phase 11+):** Secondary slot-powered `GTX 1050 Ti` (`PCIEX4`) carries desktop/RDP VRAM (`398–894 MiB`), leaving the `RX 6700 XT` headless (`0.00–9.27 MiB` idle, `16,384 MiB` ReBAR verified) — see [`recipes/dual-gpu-display-offload.md`](recipes/dual-gpu-display-offload.md)
 - **Storage:** Dual internal PCIe Gen 3 x4 NVMe SSDs (`~3.35–3.45 GB/s` sequential, `4.65 GB/s` striped DirectStorage)
 - **OS:** Windows 11 Pro (native Vulkan—no WSL, no Docker)
 
@@ -102,6 +104,8 @@ Every number below was measured directly on Windows 11 using `llama-bench.exe` (
 | **Speculative 14B / 7B (Stock)** | Dual-Model | Vulkan + `0.5B` stock draft | **`60.9–95.3 t/s`** | `310.0 t/s` | `5.2–11.4 GB` | See `6700XT-Afterburner` | 2026-11-16 |
 | **Gemma-2-27B-it** | `IQ2_M` (`9.8 GB`) | 100% VRAM fit | **`22.6 t/s`** | `140.0 t/s` | `11.6 GB` | 27B squeezed into 12 GB | 2026-11-14 |
 | **27B Dense Hybrid** | `UD-Q4_K_XL` (`16.2 GB`) | `45` GPU / `20` CPU layers | **`7.54 t/s`** | `85.0 t/s` | `11.2 GB` + `18 GB` RAM | Offloads to DDR4 pool | 2026-11-14 |
+| **Swift-Qwen4-35B-A3B** | `Q4_K_M` (`33.65 GiB`) | PolyStrata `0.1.66` HIP + KVMem (`MTP=2`, `xhigh`, `n=1`) | **`72.1 t/s`** | **`605.8 t/s`** (`467.9` @ 128K) | `10.7 GiB` + `38.1–39.8 GiB` RAM | `5/5` pass; `61.1 t/s` 128K recall | 2026-12-12 |
+| **Swift-Qwen4-35B-A3B** | `Q8_0` (`55.88 GiB`) | PolyStrata `0.1.66` HIP + KVMem (`MTP=2`, `xhigh`, `n=1`) | **`57.3 t/s`** | **`530.1 t/s`** (`386.7` @ 128K) | `10.8 GiB` + `61.6–62.9 GiB` RAM | `5/5` pass; `85.4%` MTP; `47.8 t/s` 128K | 2026-12-12 |
 
 ---
 
@@ -150,8 +154,8 @@ C:\llama.cpp\llama-server.exe `
 | [`models/what-fits-12gb.md`](models/what-fits-12gb.md) | VRAM sizing guide across `7B`, `14B`, `27B`, and MoE quants |
 | [`stack/vulkan.md`](stack/vulkan.md) · [`stack/llama-cpp.md`](stack/llama-cpp.md) | Vulkan pipeline, FlashAttention, and `llama.cpp` flag dictionary |
 | [`stack/hip.md`](stack/hip.md) · [`stack/rocm-windows.md`](stack/rocm-windows.md) · [`stack/opencode.md`](stack/opencode.md) | Native Windows HIP, ROCm status, and local agent setup |
-| [`benchmarks/`](benchmarks/) · [`benchmarks/2026-11-14-afterburner-matrix.md`](benchmarks/2026-11-14-afterburner-matrix.md) | Dated benchmark runs & speculative decoding matrix |
-| [`recipes/`](recipes/) · [`run-benchmark.cmd`](run-benchmark.cmd) | Copy-paste scripts and terminal one-liners |
+| [`benchmarks/`](benchmarks/) · [`benchmarks/2026-11-14-afterburner-matrix.md`](benchmarks/2026-11-14-afterburner-matrix.md) · [`2026-12-11` PolyStrata 128K](benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md) · [`2026-12-12` Swift Q4/Q8 A/B](benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md) | Dated benchmark runs, speculative decoding matrix, & 128K PolyStrata HIP vs Vulkan A/B |
+| [`recipes/`](recipes/) · [`recipes/dual-gpu-display-offload.md`](recipes/dual-gpu-display-offload.md) · [`scripts/windows/Start-PolyStrataQwen4.ps1`](scripts/windows/Start-PolyStrataQwen4.ps1) · [`run-benchmark.cmd`](run-benchmark.cmd) | Copy-paste scripts, dual-GPU display offload recipe, & 1-click launchers |
 | [`index.md`](index.md) · [`sources.md`](sources.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Master verification index, citations, and contribution rules |
 | [`COMPACT.md`](COMPACT.md) · [`MINUTES.md`](MINUTES.md) | Operating contract and session decisions |
 

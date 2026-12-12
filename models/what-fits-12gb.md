@@ -1,6 +1,6 @@
 # What fits in 12 GB — model & quant sizing
 
-**Verified:** 2026-10-10 · `🧪 Untested` (heuristics; confirm with the measured baseline)
+**Verified:** 2026-12-12 · `✅ Verified` (heuristics below updated with bare-metal PolyStrata HIP + KVMem measurements up to `128K`)
 
 12 GB VRAM is the governing constraint for the RX 6700 XT. Everything here is a *starting* estimate;
 real numbers depend on context length, KV-cache precision, and the engine.
@@ -15,7 +15,7 @@ real numbers depend on context length, KV-cache precision, and the engine.
 | 7–8 B | ~8–9 GB | ~4.5–5.5 GB | — | ✅ at Q4; keep context modest |
 | 12–14 B | ~13–15 GB | ~7–8 GB | — | ✅ at Q4; **62.3 t/s** with dual-engine speculation |
 | 27–30 B+ dense | — | ~14 GB (Q4_K_S) | **~9.5–10.2 GB** | ✅ **100% VRAM in IQ2_M** (**22.61 t/s**) `[S27]`; Q4 requires hybrid offload (**7.54 t/s**) |
-| MoE (35B A3B) | — | ~21.3 GB | — | ✅ **16.78 t/s** via hybrid offload (16 VRAM / 25 DDR4) `[S29]` |
+| MoE (35B A3B) | ~55.9 GiB (`Swift Q8_0`) | ~21.3–35.2 GB | — | ✅ **57.3–72.1 tok/s** via PolyStrata HIP + KVMem up to **128K** (`[S37]` `[S38]`); `16.78 t/s` Vulkan hybrid `[S29]` |
 
 ## The two levers that change everything
 
@@ -115,3 +115,15 @@ By quantizing **Qwen 3.8 27B** down to **`IQ2_M`** using an importance matrix an
 - [x] **12–14B Q4 at low context:** `Qwen2.5-Coder-14B-Instruct-Q4_K_M` (8.37 GiB) fits 100% inside 12 GB VRAM. Runs at **37.4 t/s baseline**, and accelerates to **60.9–62.3 t/s** using dual-engine speculative decoding ($K=3$). `✅ Verified: 2026-11-14` `[S27]`
 - [x] **27B with sub-3-bit quant (IQ2_M):** Fits 100% in VRAM at 9.54 GB weights. Reaches **22.61 t/s** decode (5.7x speedup over DDR4 hybrid). `✅ Verified: 2026-11-14` `[S27]`
 - [x] **Decode floor mechanism:** The ~4–7 t/s bottleneck on hybrid offload is strictly the **32 GiB/s DDR4 memory bus cliff**. 2-DIMM DDR4-3200 (1 DPC, 1T command rate) yields a **+23.0% speedup** over 4 DIMMs (7.54 vs 6.13 t/s). `✅ Verified: 2026-11-14` `[S29]`
+
+### Qwen4-35B-A3B & Swift-Qwen4 on 12 GB + 96 GB DDR4 (PolyStrata HIP + KVMem, 2026-12-12)
+
+With `96 GB DDR4-3200` and headless `RX 6700 XT` compute (`GTX 1050 Ti` carrying desktop VRAM via [`../recipes/dual-gpu-display-offload.md`](../recipes/dual-gpu-display-offload.md)), `PolyStrata 0.1.66` HIP + KVMem runs `35B-A3B` MoEs across `262K` max context:
+
+| Variant | Weights / Engram | Peak System RAM | Weighted Decode | 128K KVMem (`pp / tg`) | Needles |
+|---|---|---:|---:|---:|---|
+| **Swift `Q4_K_M` + MTP** | `33.65 GiB` (`4,221` VRAM experts) | `38.1–39.8 GiB` | **`72.1 tok/s`** | `467.9 / 58.2–61.1 tok/s` | **5/5 + 2/2 PASS** |
+| **Swift `Q8_0` + MTP** | `55.88 GiB` (`Q8_0` MTP + PLE) | `61.6–62.9 GiB` | **`57.3 tok/s`** (`85.4%` MTP) | `386.7 / 46.1–47.8 tok/s` | **5/5 + 2/2 PASS** |
+| **Unbound `Q4_K_M` + `BF16` Engram** | `23.7 GB` + `40.96 GB` `BF16` PLE | `64.1–65.5 GiB` | `53.6–66.9 tok/s` | `456.2 / 37.5–53.7 tok/s` | **3/3 PASS** |
+
+`✅ Verified: 2026-12-12` `[S37]` `[S38]`. Details: [`../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md`](../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md) and [`../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md`](../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md).

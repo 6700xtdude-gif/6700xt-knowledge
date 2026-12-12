@@ -1,6 +1,6 @@
 # Strata inference engine
 
-**Verified:** 2026-11-13 · `✅ Verified`
+**Verified:** 2026-12-12 · `✅ Verified`
 
 [Strata](https://github.com/Niko1221/Strata) is a one-click local inference engine that targets
 consumer hardware and runs large MoE models (notably **Qwen3.6-35B-A3B-UD-Q4_K_XL**) with an OpenAI- **and**
@@ -74,11 +74,21 @@ Strata is a candidate **runtime** alongside llama.cpp. The tradeoff is the same 
 convenience vs observability. Running **Qwen3.6-35B-A3B-UD-Q4_K_XL** on 12 GB here is a genuinely
 valuable data point to record for other 6700 XT owners. `✅ Verified: 2026-11-13`
 
+## PolyStrata 0.1.66 + KVMem on Qwen4-35B-A3B (2026-12-11 / 2026-12-12)
+
+> **Update (`✅ Verified: 2026-12-12` `[S36]` `[S37]` `[S38]`):** Same-model 128K tests on `gfx1031` (`kvmem v0.20.poly1`, `PolyStrata 0.1.66`, ROCm 10.2 HIP, `seed=6700`, `n=1`) show PolyStrata HIP + KVMem scaling cleanly past `llama.cpp b13171` Vulkan.
+
+- **Same-model HIP vs Vulkan (`UD-Q4_K_M`, `Q8_0` KV, `MTP=2`):** PolyStrata beat `llama.cpp b13171` Vulkan across 4.5K / 32K / 128K contexts — hitting **`449.7 tok/s`** 128K prefill (`4m 46s` vs `53.3 tok/s` / `40m 10s`, **`8.44×` faster**) and `43.0–65.1` vs `30.6–35.2 tok/s` decode (`3/3` verbatim needle recall). See [`../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md`](../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md).
+- **Embedded MTP vs DFlash2 (`Q8_0`, `block=8`):** Embedded `--draft-method mtp --mtp-drafts 2` beat DFlash2 on 6 of 7 workloads (`51.0–57.2` vs `45.4–51.5 tok/s`) and keeps `262K` KVMem compatibility (`--dflash2` disables KVMem and trims VRAM experts by `~326–493`).
+- **Host-streamed Engram (`Q5_0` / `Q8_0` / `BF16`):** Upgrading `per_layer_token_embd.weight` to lossless `BF16` (`40.96 GB`) in `96 GB DDR4-3200` incurs **zero VRAM penalty**; sequential pre-read (`64.19 GB` in `62.2 s`) eliminates cold-boot demand-paging drag.
+- **Two-mode WDDM guard rule:** Keep `STRATA_WDDM_BUDGET=0` + `STRATA_WDDM_MARGIN_MIB=256` (dynamic cache, `62.1 tok/s` 32K recall) for interactive chat; freeze `STRATA_GPU_EXPERTS=4200` (`502.8 tok/s` 128K prefill) only for one-shot ingestion.
+- **UkisAI `Swift-Qwen4-35B-A3B` (`xhigh` thinking):** `Swift Q4_K_M + MTP` reached **`72.1 tok/s`** weighted decode (`-40.4%` 4K / `-31.7%` 8K wall-clock vs stock `UD-Q4_K_M`, `5/5` pass, `61.1 tok/s` 128K recall at `39.84 GiB` RAM); `Swift Q8_0 + MTP` hit **`57.3 tok/s`** (`85.37%` MTP, `5/5` pass, `62.91 GiB` RAM at 128K). See [`../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md`](../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md) and [`../scripts/windows/Start-PolyStrataQwen4.ps1`](../scripts/windows/Start-PolyStrataQwen4.ps1).
+
 ## To verify on this machine
 
 - [x] Install Strata, run with `--backend hip`, capture whether it validates on `gfx1031`. → **DONE 2026-11-13**: runs on `gfx1031` (engine 0.1.59-windows-x86_64-hip-rdna2).
 - [x] Record model, quant, VRAM use, tok/s, and stability over a long session. → **DONE 2026-11-13**: Qwen3.6-35B-A3B-UD-Q4_K_XL, ~540–580 tok/s prompt, 4.4 GiB VRAM, 18.75 GiB pinned host RAM, 6 CPU threads.
 - [x] Find out why `--mtp 2` reported `0 of 0` drafts. → **DONE 2026-11-13**: model-card sampling on non-greedy requests; ~26 → ~43 tok/s with strict greedy. See [`../log/2026-11-13-strata-mtp-sampling.md`](../log/2026-11-13-strata-mtp-sampling.md).
-- [ ] Confirm the ~43 tok/s greedy rate holds on a long (1–2 K token) generation, not just 128 tokens.
+- [x] Confirm the greedy/MTP rate holds on long (1–8 K token) generations, not just 128 tokens. → **DONE 2026-12-12**: `Swift Q4_K_M + MTP` held `71.7 tok/s` (`85.56%` MTP) over a `7,344`-token `8K` `code_lru` turn and `61.1 tok/s` at `128K` (`[S38]`).
 - [ ] Check whether a run-config `sampling` block (the #3354 workaround) makes the app's own chat path greedy.
-- [ ] Compare against llama.cpp Vulkan on the same model.
+- [x] Compare against llama.cpp Vulkan on the same model. → **DONE 2026-12-11**: PolyStrata `0.1.66` HIP vs `llama.cpp b13171` Vulkan on identical `UD-Q4_K_M` shards up to `128K` (`3.55×–8.44×` prefill, `1.30×–2.03×` decode; `[S37]`).
