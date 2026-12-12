@@ -1,7 +1,7 @@
 # ROCm / HIP on Windows — official status
 
-**Verified:** 2026-07-31 (AMD support table) · `📄 Documented`
-**⚠️ Re-verify after ~2026-08-31** — AMD updates this table roughly monthly.
+**Verified:** 2026-07-31 (AMD support table) · `📄 Documented` · **`⚠️ STALE — re-verify`** (>30 days old; missed `2026-08-31` check)
+> **Note (2026-12-12):** AMD's official Windows ROCm table has not been re-fetched since `2026-07-31`. Independently of AMD's support table, native Windows ROCm `10.2` HIP inference on `gfx1031` is verified working via `PolyStrata 0.1.66` — see [`strata.md`](strata.md) and [`../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md`](../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md). `[S36]` `[S37]`
 
 ## The headline
 

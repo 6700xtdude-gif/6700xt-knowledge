@@ -127,7 +127,15 @@ demonstrably fabricates system values. Elevation increases what a wrong answer c
 mitigation is rule 0 and rule 1 of `SYSTEM-PROMPT.txt`, plus the Principal's right to audit.
 
 ### Open items carried forward
-- [ ] Record location — **resolved**: this KB, versioned and pushed (`COMPACT.md`, `MINUTES.md`).
-- [ ] Provisional Window — **resolved** in Article VIII: first 30 days, simple majority.
-- [ ] Commit and push the outstanding work (`c5db6b4`, plus the new files).
-- [ ] Decide the new computer name (still `SANDBOX`); a reboot is required to apply it.
+- [x] Record location — **resolved**: this KB, versioned and pushed (`COMPACT.md`, `MINUTES.md`).
+- [x] Provisional Window — **resolved** in Article VIII: first 30 days, simple majority (window closed `2026-11-10`).
+- [x] Commit and push the outstanding work (`c5db6b4`, plus the new files).
+- [x] Decide the new computer name — **resolved**: host renamed from `SANDBOX` to **`HMS-6700XT`** (confirmed post-reimage `2026-12-08`).
+
+---
+
+## Administrative Reconciliation Note — 2026-12-12
+
+- **Hostname update:** Recorded completion of the computer rename from `SANDBOX` to **`HMS-6700XT`** (post-reimage `2026-12-06`, verified `2026-12-08`).
+- **Provisional Window:** Noted closure of the Article VIII 30-day Provisional Window on `2026-11-10`.
+- **Hardware & Runtime Milestones (Nov–Dec 2026):** Major bare-metal benchmarks (`96 GB DDR4-3200`, dual-GPU `GTX 1050 Ti` display offload, `PolyStrata 0.1.66` ROCm `10.2` HIP + `128K` KVMem) are archived in [`benchmarks/`](benchmarks/) and [`log/`](log/).

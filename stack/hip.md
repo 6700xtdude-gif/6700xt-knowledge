@@ -1,6 +1,8 @@
 # Native HIP (no WSL) on Windows
 
-**Verified:** 2026-10-10 · `✅ Verified` (one real HIP run on `gfx1031`) · `⚠️ Reported` (vLLM path below)
+**Verified:** 2026-10-10 · `✅ Verified` (Unsloth ROCm 7.14 run) · `⚠️ Reported` (vLLM path below) · **`⚠️ STALE — re-verify`** (>30 days old; see Dec 11–12 `PolyStrata 0.1.66` / ROCm `10.2` HIP update below)
+
+> **Dec 11–12 Update (`✅ Verified: 2026-12-12` `[S36]` `[S37]` `[S38]`):** The `ROCm 7.14` / `7.15` framing below is superseded for inference by **`PolyStrata 0.1.66` (ROCm `10.2` HIP)** running natively on Windows 11 (`gfx1031`, Adrenalin `26.11.2`, no WSL, no `HSA_OVERRIDE_GFX_VERSION`) at `56.2–72.1 tok/s` up to `128K` context, beating `llama.cpp b13171` Vulkan by `3.55×–8.44×` prefill and `1.30×–2.03×` decode on identical `Qwen4-35B-A3B` shards. See [`strata.md`](strata.md) and [`../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md`](../benchmarks/2026-12-11-polystrata-qwen4-128k-and-display-offload.md). The standalone `vLLM` / `rocminfo` rows below remain `⚠️ STALE — re-verify`.
 
 The most interesting recent development for RX 6000 owners is **native Windows HIP working without
 WSL**. Historically the advice was "install ROCm inside WSL2"; that requirement appears to be
@@ -57,6 +59,6 @@ If native HIP is reliable, we can:
 - [x] See HIP actually execute on `gfx1031` on Windows — **done** via Unsloth's bundled ROCm 7.14 build (no WSL, no `HSA_OVERRIDE`). `✅ 2026-10-10`
 - [ ] Stand up ROCm 7.15 *ourselves* (not Unsloth's bundle) and run `rocminfo`; confirm `gfx1031` is enumerated.
 - [ ] (Re)test with and without `HSA_OVERRIDE_GFX_VERSION` on a self-built binary.
-- [ ] Serve a 7–8B model via vLLM (HIP) and record tok/s vs Vulkan — isolate the engine from the model size.
+- [x] Compare HIP vs Vulkan on the same model — **done `2026-12-11`** via `PolyStrata 0.1.66` (ROCm 10.2 HIP) vs `llama.cpp b13171` Vulkan on `Qwen4-35B-A3B` (`3.55×–8.44×` prefill, `1.30×–2.03×` decode; `[S37]`). Standalone `vLLM` HIP comparison remains untested.
 
 See also [`rocm-windows.md`](rocm-windows.md) and [`../recipes/hip-override.md`](../recipes/hip-override.md).

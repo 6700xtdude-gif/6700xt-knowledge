@@ -1,6 +1,6 @@
 # Linux — Arch / Omarchy on the 6700 XT
 
-**Verified:** 2026-10-10 · `🧪 Planned` (no Linux data yet)
+**Verified:** 2026-10-10 · `🧪 Untested` (planned landing zone; no Linux data yet) · **`⚠️ STALE — re-verify`** (>30 days old)
 
 This project explicitly supports a future reimage to **Arch Linux / Omarchy**. The KB is designed to
 be cloned onto that machine and extended there. This file is the landing zone for those trials.

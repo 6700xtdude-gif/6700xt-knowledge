@@ -1,7 +1,8 @@
 # Local LLM launcher scripts (Windows)
 
-Manually fire up a local model on the **RX 6700 XT** (llama.cpp / Vulkan) and have **OpenCode**
-connect to it — without ever editing OpenCode config again.
+> **Freshness note (`2026-12-12`):** `Start-PolyStrataQwen4.ps1` is current (`✅ Verified: 2026-12-12`). The earlier `llama-server.exe` / Unsloth Studio / `Rename-ComputerElevated.ps1` sections below date from `2026-10-10`–`2026-10-11` (`⚠️ STALE — re-verify`; host renamed from `SANDBOX` to `HMS-6700XT`).
+
+Manually fire up a local model on the **RX 6700 XT** (`PolyStrata` HIP + KVMem or `llama.cpp` / Vulkan) and connect coding agents (`OpenCode`, `Pi`, etc.).
 
 ## How it works
 
@@ -15,6 +16,8 @@ connect to it — without ever editing OpenCode config again.
 
 | File | Purpose |
 |---|---|
+| `Start-PolyStrataQwen4.ps1` | Portable 1-click launcher for `PolyStrata 0.1.66` (ROCm 10.2 HIP + KVMem) on `:18200` (`Chat` / `Ingest` modes, `Swift-Qwen4-35B-A3B`). |
+| `run-benchmark.ps1` | Standardized community benchmark runner (invoked by root [`run-benchmark.cmd`](../../run-benchmark.cmd)). |
 | `Start-LocalLLM.ps1` | Interactive menu of `C:\Users\6700XT\llm\models\*.gguf`; launches one and waits for `/health`. |
 | `Stop-LocalLLM.ps1` | Stops llama-server. |
 | `Status-LocalLLM.ps1` | Shows the loaded model, context, quant, and endpoint. |
@@ -23,7 +26,7 @@ connect to it — without ever editing OpenCode config again.
 | `Start-UnslothElevated.ps1` | **Launch Unsloth Studio ELEVATED so the local LLM can do admin work** (see [Elevated Studio](#elevated-studio--let-the-local-llm-run-elevated)). |
 | `Start-UnslothElevated.cmd` | Double-click wrapper for `Start-UnslothElevated.ps1`. |
 | `SYSTEM-PROMPT.txt` | Paste-in system prompt encoding the model's measured failure modes. |
-| `Rename-ComputerElevated.ps1` | Self-elevating `Rename-Computer`: pops the **UAC consent prompt**, then renames (see [Rename this PC](#rename-this-pc-uac-consent)). |
+| `Rename-ComputerElevated.ps1` | Self-elevating `Rename-Computer`: pops the **UAC consent prompt**, then renames (see [Rename this PC](#rename-this-pc-uac-consent) and [`RENAME-COMPUTER.md`](RENAME-COMPUTER.md)). |
 | `Rename-ComputerElevated.cmd` | Double-click wrapper for `Rename-ComputerElevated.ps1`. |
 
 ## Everyday use
@@ -145,7 +148,7 @@ runaway generation cannot poison the next task. For a worked run and the failure
 
 ## Elevated Studio — let the local LLM run elevated
 
-> **Verified:** 2026-10-11 · `✅ Verified` (script parses clean; `-DryRun` verified; integrity
+> **Verified:** 2026-10-11 · `✅ Verified` · **`⚠️ STALE — re-verify`** (script parses clean; `-DryRun` verified; integrity
 > detection reads `Medium` unelevated, matching `whoami /groups`)
 
 ### The problem it solves
@@ -208,7 +211,7 @@ integrity = Medium), so it cannot rename the PC **silently** — but `6700XT` **
 > `-ExecutionPolicy Bypass` form below.
 
 ```powershell
-$s = 'C:\Users\6700XT\Documents\6700xt-knowledge\scripts\windows\Rename-ComputerElevated.ps1'
+$s = 'C:\work\6700xt-knowledge\scripts\windows\Rename-ComputerElevated.ps1'
 
 # see the plan; changes nothing
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -NewName MyBox -DryRun

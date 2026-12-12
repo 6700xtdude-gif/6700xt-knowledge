@@ -1,6 +1,6 @@
 # Ollama
 
-**Verified:** 2026-10-10 · `⚠️ Reported`
+**Verified:** 2026-10-10 · `⚠️ Reported` · **`⚠️ STALE — re-verify`** (>30 days old; community-reported only, never tested locally)
 
 Ollama is a convenient "it just runs" option and increasingly ships a **Vulkan** path on Windows,
 which is relevant because the 6700 XT can use Vulkan without ROCm. `[S7]`

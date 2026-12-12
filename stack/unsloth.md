@@ -1,21 +1,21 @@
 # Unsloth on the RX 6700 XT (`gfx1031`)
 
-**Verified:** 2026-10-10 · `✅ Verified` (bundled backend, serving, ports, logs) · `📄 Documented` (training claim)
+**Verified:** 2026-10-10 · `✅ Verified` (bundled backend, serving, ports, logs) · `📄 Documented` (training support) · **`⚠️ STALE — re-verify`** (>30 days old; ROCm `7.14` / `b11539-mix-2500203`)
 
 Unsloth's intended use in this project is **training/export**. In practice the Studio app *also* serves
 models, and — contrary to an earlier assumption here — **that serving path is fully observable** (see
 below). We still prefer standalone llama.cpp when we want to control every flag. `[S5]`
 
-## Support claim
+## Vendor support statement
 
 Unsloth's own documentation lists **RDNA 2 / `gfx1031` (RX 6700 XT) as "Full" support on Windows**
-and claims it **auto-installs ROCm** for you — i.e. it does not make you satisfy AMD's official
+and states it **auto-installs ROCm** for you — i.e. it does not make you satisfy AMD's official
 support matrix. `[S5]`
 
-> This is a **vendor claim**, and it runs counter to AMD's own unsupported status for `gfx1031`.
+> This is a **vendor statement**, and it runs counter to AMD's own unsupported status for `gfx1031`.
 > **We have now verified the inference half of it:** Unsloth installed a ROCm `gfx103X` build and it
 > offloaded to the 6700 XT (see below). The **training** half (a QLoRA run) is still unverified.
-> `✅ Verified: 2026-10-10` (inference) · `📄 Documented` (training claim)
+> `✅ Verified: 2026-10-10` (inference) · `📄 Documented` (training) · `⚠️ STALE — re-verify`
 
 ## What the app is
 
@@ -58,7 +58,7 @@ The build is **modular**: `llama-server.exe` (~25 KB) loads `llama-server-impl.d
 - When driving OpenCode, start the server with **`--disable-tools`** so the model doesn't try to use
   its own tools and fight OpenCode's. `📄 Documented` `[S5]`
 
-## Observability — better than we claimed
+## Observability — better than first assumed
 
 An earlier version of this file said the Studio server "abstracts away the exact llama.cpp flags."
 **That is not true.** The full flag set is recoverable and the app writes verbose logs. `✅ Verified: 2026-10-10`

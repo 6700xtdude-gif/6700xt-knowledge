@@ -1,6 +1,6 @@
 # ComfyUI (image generation)
 
-**Verified:** 2026-10-10 · `⚠️ Reported`
+**Verified:** 2026-10-10 · `⚠️ Reported` · **`⚠️ STALE — re-verify`** (>30 days old; community-reported only, Desktop `v0.7.0+` unverified locally)
 
 Included because the 6700 XT is a capable image-gen card and it's a common "does my GPU work?" test.
 `[S8]`

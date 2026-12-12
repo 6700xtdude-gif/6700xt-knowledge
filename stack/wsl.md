@@ -1,6 +1,6 @@
 # WSL — status and relevance
 
-**Verified:** 2026-10-10 · `📄 Documented` / `⚠️ Reported`
+**Verified:** 2026-10-10 · `📄 Documented` / `⚠️ Reported` · **`⚠️ STALE — re-verify`** (>30 days old)
 
 WSL is **not required** for this project (native Windows is preferred), but it remains relevant as a
 fallback if a specific tool only ships Linux ROCm wheels. `[S10]`

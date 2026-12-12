@@ -1,6 +1,6 @@
 # OpenCode — driving local models on the 6700 XT
 
-**Verified:** 2026-10-10 · `✅ Verified`
+**Verified:** 2026-10-10 · `✅ Verified` · **`⚠️ STALE — re-verify`** (>30 days old; OpenCode `v2.0.26` tested here; host later updated to OpenCode `2.3.2` and `PolyStrata` `Swift-Qwen4` at `56.2–72.1 tok/s`)
 
 OpenCode is the agent harness this KB is maintained with. On this machine it is the **desktop app
 v2.0.26**. To point it at a locally served model you define **one** custom provider whose endpoint is
@@ -85,7 +85,9 @@ opencode run --model local/auto "list the .gguf files in C:\Users\6700XT\llm\mod
 
 In the app: `/models` → **Local llama.cpp (RX 6700 XT)** → **Local model (auto)**.
 
-### Tuning for a slow (~4 tok/s) model
+### Tuning for a slow (~4 tok/s) dense hybrid model *(⚠️ superseded for daily use)*
+
+> **Note (`2026-12-12`):** The `~4 tok/s` `27B` hybrid offload workflow below is superseded by `27B IQ2_M` (`22.61 tok/s`, [`../benchmarks/2026-11-14-afterburner-matrix.md`](../benchmarks/2026-11-14-afterburner-matrix.md)) and `PolyStrata 0.1.66` `Swift-Qwen4-35B-A3B` (`56.2–72.1 tok/s`, [`../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md`](../benchmarks/2026-12-12-swift-qwen4-polystrata-ab.md)). Keep these timeout bounds only if deliberately running a dense CPU-offloaded model.
 
 The 27B is ~15× slower to decode than the 8B. Two knobs keep OpenCode from hanging:
 

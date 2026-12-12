@@ -1,6 +1,6 @@
 # Renaming this PC — the recipe for the local LLM
 
-**Verified:** 2026-10-11 · `✅ Verified` (commands run on SANDBOX, Windows 11 build 26300)
+**Verified:** 2026-10-11 · `✅ Verified` (commands run on `SANDBOX`, Windows 11 build 26300; host since renamed to **`HMS-6700XT`**) · **`⚠️ STALE — re-verify`** (>30 days old)
 
 > Companion to [`Rename-ComputerElevated.ps1`](Rename-ComputerElevated.ps1).
 
@@ -45,7 +45,7 @@ command, say so** — never fill the gap with a plausible string.
 `Start-Process -Verb RunAs` (your UAC prompt), runs `Rename-Computer`, and reports the reboot.
 
 ```powershell
-$s = 'C:\Users\6700XT\Documents\6700xt-knowledge\scripts\windows\Rename-ComputerElevated.ps1'
+$s = 'C:\work\6700xt-knowledge\scripts\windows\Rename-ComputerElevated.ps1'
 
 # inspect the plan; changes nothing
 powershell -NoProfile -ExecutionPolicy Bypass -File $s -NewName MYBOXRIG -DryRun

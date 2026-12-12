@@ -1,6 +1,6 @@
 # LM Studio
 
-**Verified:** 2026-10-10 · `⚠️ Reported`
+**Verified:** 2026-10-10 · `⚠️ Reported` · **`⚠️ STALE — re-verify`** (>30 days old; community-reported only, never tested locally)
 
 LM Studio is the easiest GUI to sanity-check the 6700 XT, and it is a good fallback/reference point.
 `[S6]`

@@ -35,8 +35,8 @@ strata serve: session 0: prompt 11424 tokens = 11424 read in 19477 ms (586.5 tok
 ```
 
 **Findings:**
-- ✅ **Verified: 2026-11-13** [S21] Strata desktop 0.2.13 runs on AMD Radeon RX 6700 XT (`gfx1031`) with HIP rdn2 engine package 0.1.59.
-- ✅ **Verified: 2026-11-13** [S15] Engine 0.1.59-windows-x86_64-hip-rdna2 successfully loaded and served Qwen3.6-35B-A3B-UD-Q4_K_XL via `--serve --native`.
+- ✅ **Verified: 2026-11-13** `[S21]` `[S39]` Strata desktop 0.2.13 runs on AMD Radeon RX 6700 XT (`gfx1031`) with HIP `rdna2` engine package 0.1.59.
+- ✅ **Verified: 2026-11-13** `[S15]` `[S40]` Engine 0.1.59-windows-x86_64-hip-rdna2 successfully loaded and served Qwen3.6-35B-A3B-UD-Q4_K_XL via `--serve --native`.
 - ✅ **Verified: 2026-11-13** [S13] Strata desktop host on `127.0.0.1:47831` while the app was starting; the app-launched inference server listens on port **18500**. **Corrected 2026-11-13:** the earlier `8080` here was the helper `.bat`'s port, not the app's. `[S25]`
 - ✅ **Verified: 2026-11-13** [S20] ~18–20 tok/s decode on 11–23 K-token prompts, ~540–580 tok/s prompt, ~4.40 GiB VRAM on GPU, 18.75 GiB pinned host memory, 6 CPU threads, 11.7 s warm-up. **Corrected 2026-11-13:** that is the *no-draft* rate; a strictly greedy request drafts and reaches ~43 tok/s at a short context — see [`2026-11-13-strata-mtp-sampling.md`](2026-11-13-strata-mtp-sampling.md).
 - ⚠️ **Desktop agent Harness restarted twice** with `the Harness process exited (code 1)` right after a
@@ -60,9 +60,9 @@ strata serve: session 0: prompt 11424 tokens = 11424 read in 19477 ms (586.5 tok
       [`2026-11-13-strata-mtp-sampling.md`](2026-11-13-strata-mtp-sampling.md).
 - [ ] Decide whether to add this machine's evidence to #5023 and #3354 (would comment, not open new issues).
 - [ ] Test `--backend hip` vs the current native route to determine the optimal configuration
-- [ ] Check if Strata supports a Vulkan backend for `gfx1031` (current path uses HIP rdn2)
+- [ ] Check if Strata supports a Vulkan backend for `gfx1031` (current path uses HIP `rdna2`)
 - [ ] Compare against llama.cpp Vulkan on the same model
 
 **Sources:**
-- [S10]–[S21] in [`../sources.md`](../sources.md)
+- `[S13]`–`[S21]`, `[S39]`–`[S41]` in [`../sources.md`](../sources.md)
 - Correction and the sampling measurement: [`2026-11-13-strata-mtp-sampling.md`](2026-11-13-strata-mtp-sampling.md), `[S22]`–`[S26]`
