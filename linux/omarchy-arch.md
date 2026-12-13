@@ -1,6 +1,6 @@
 # Linux — Arch / Omarchy on the 6700 XT
 
-**Verified:** 2026-10-10 · `🧪 Untested` (planned landing zone; no Linux data yet) · **`⚠️ STALE — re-verify`** (>30 days old)
+**Verified:** 2026-12-12 · `🧪 Untested` (PXE staging verified; no Linux boot data yet on this rig)
 
 This project explicitly supports a future reimage to **Arch Linux / Omarchy**. The KB is designed to
 be cloned onto that machine and extended there. This file is the landing zone for those trials.
@@ -19,6 +19,15 @@ be cloned onto that machine and extended there. This file is the landing zone fo
 3. Run the Vulkan recipe; then attempt ROCm (`export HSA_OVERRIDE_GFX_VERSION=10.3.0`).
 4. Add a dated `log/` entry and promote findings back here and into `stack/`.
 5. Open a PR from the Linux machine so both environments stay in one history.
+
+## PXE boot path — staged & verified 2026-12-12 (first boot still pending)
+
+No USB stick needed. A second box on the direct Gigabit link (Windows, iVentoy 1.0.51) serves the installer over Ethernet:
+
+- **ISO staged:** Omarchy 4.6.1 x86_64 (5.99 GB, SHA256 `9421056d…d4a594` verified at both ends) in the iVentoy `iso/` catalog alongside a Win11 image and Rescuezilla.
+- **Boot flow:** BIOS PXE boot (already enabled) → iVentoy DHCP internal mode (UDP 67) → boot menu → pick `omarchy-4.6.1-x86.iso` → live environment streamed over PXE HTTP (16000/16001), with SMB/NFS/iSCSI side channels.
+- **State:** iVentoy parsed the ISO successfully (`arch/x86_64/airootfs.sfs`, INITRD:2). The actual install on the 6700 XT rig is still `🧪 Untested` — first boot pending.
+- **Transfer note:** if SMB credentials drift, `scp` over SSH moves a 6 GB ISO across a direct link in ~2 minutes; re-verify the hash on the far side before serving.
 
 ## Open questions
 

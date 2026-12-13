@@ -25,7 +25,7 @@ Start here. Each topic links to its file and shows when it was last verified. Li
 | [`stack/ollama.md`](stack/ollama.md) | Ollama | 2026-10-10 | ⚠️ · `⚠️ STALE — re-verify` |
 | [`stack/comfyui.md`](stack/comfyui.md) | ComfyUI (image) | 2026-10-10 | ⚠️ · `⚠️ STALE — re-verify` |
 | [`stack/wsl.md`](stack/wsl.md) | WSL status & fallback boundary | 2026-10-10 | 📄 · `⚠️ STALE — re-verify` |
-| [`linux/omarchy-arch.md`](linux/omarchy-arch.md) | Linux — Arch / Omarchy refit landing zone | 2026-10-10 | 🧪 · `⚠️ STALE — re-verify` |
+| [`linux/omarchy-arch.md`](linux/omarchy-arch.md) | Linux — Arch / Omarchy refit: PXE boot path staged & verified (install pending) | 2026-12-12 | 🧪 · fresh |
 | [`recipes/dual-gpu-display-offload.md`](recipes/dual-gpu-display-offload.md) | **Dual-GPU Display Offload (`GTX 1050 Ti` + headless `RX 6700 XT`)** | 2026-12-11 | ✅ |
 | [`recipes/hip-override.md`](recipes/hip-override.md) | HIP `HSA_OVERRIDE_GFX_VERSION=10.3.0` recipe | 2026-10-10 | ⚠️ · `⚠️ STALE — re-verify` |
 | [`recipes/native-windows-no-wsl.md`](recipes/native-windows-no-wsl.md) | Native Windows (no WSL) setup order | 2026-10-10 | ⚠️ · `⚠️ STALE — re-verify` |
