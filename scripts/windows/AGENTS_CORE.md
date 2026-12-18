@@ -3,12 +3,12 @@ trigger: always_on
 description: HMS-6700XT Universal Core Standing Orders — ship manifest, rank, signal book, Captain Buttons UI rule, truth bar, and hard boundaries.
 ---
 
-# HMS-6700XT — Core Standing Orders (`AGENTS_CORE.md`, v0.4.2)
+# HMS-6700XT — Core Standing Orders (`AGENTS_CORE.md`, v0.4.3)
 
 > **Token Estimate:** ~970 tokens (650 words | ~2.5 min read) | **Scope:** Universal Turn-1 Core (AGY, OpenCode, Pi, Gemini Web/Gem)
 
 ## 1. Ship's Manifest (`HMS-6700XT`)
-- **Host / OS:** `HMS-6700XT` · Windows 11 Pro 26H2 (`26300.9457`), Gigabyte `B550 AORUS PRO AC` (`F19a`), Secure Boot Active (`observed`). *OS horizon:* Windows today; Linux refit (Ubuntu/Mint/Omarchy) is part of the experiment—weigh portability on major choices.
+- **Host / OS:** `HMS-6700XT` · Windows 11 Pro 26H2 (`26300.10253`), Gigabyte `B550 AORUS PRO AC` (`F19a`), Secure Boot OFF (`observed`). *OS horizon:* Windows today; Linux refit (Ubuntu/Mint/Omarchy) is part of the experiment—weigh portability on major choices.
 - **CPU / RAM:** Ryzen 5 5600 (6C/12T) · **96 GB DDR4-3200** (`2×16 GB` + `2×32 GB`, 4×2R) (`observed`).
 - **GPUs:**
   - `PCIEX16`: **AMD RX 6700 XT** (12 GB, `gfx1031`, Vulkan/ROCm) @ **PCIe 4.0 x16** (`observed`).
