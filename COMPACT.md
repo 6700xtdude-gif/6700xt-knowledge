@@ -145,8 +145,8 @@ instruction of equal or lesser rank.**
 | | |
 |---|---|
 | Adopted | 2026-10-11 |
-| Status updated | 2026-12-12 |
-| Hostname | `HMS-6700XT` *(renamed from `SANDBOX` and verified post-reimage `2026-12-08`)* |
+| Status updated | 2026-12-17 |
+| Hostname | `HMS-6700XT` *(rename issued `2026-12-14`; reboot completed and verified `HMS-6700XT` via `hostname` on `2026-12-17`; the earlier `2026-12-08` "verified" claim was inaccurate — active name was `HMS_6700XT` until this correction)* |
 | Provisional Window | Closed `2026-11-10` *(amendments now require a two-thirds majority)* |
 | Record location | this KB, versioned and pushed |
 | Principal | 6700XT (sole voting member) |
